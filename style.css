@@ -1292,10 +1292,21 @@ body.light pre {
 }
 
 @media (min-width: 900px) {
+  /* centre the about block vertically in the space below the fixed nav
+     (~3.75rem): equal gaps above and below; if the window is too short it
+     simply stays top-aligned and scrolls */
   body:has(#about.active) main {
     max-width: 1080px;
-    padding-top: clamp(5.25rem, 11vh, 7rem);
-    padding-bottom: 2rem;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 2.25rem;
+    padding-bottom: 1rem;
+  }
+
+  #about.active {
+    margin-block: auto;
   }
 
   #about h2 {
