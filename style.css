@@ -346,10 +346,6 @@ hr.writing-divider {
 
 /* ── ABOUT INTRO PARAGRAPH ────────────────────────────────────── */
 
-#about .home-section:first-of-type > p:first-child {
-  font-size: 1.08rem;
-  line-height: 1.95;
-}
 
 /* ── HOME SECTIONS (used in about page) ──────────────────────── */
  
@@ -827,10 +823,6 @@ hr.writing-divider {
     font-size: 15px;
   }
 
-  #about .home-section:first-of-type > p:first-child {
-    font-size: 1.05rem;
-  }
-
   article {
     margin-bottom: 2.25rem;
   }
@@ -1288,4 +1280,89 @@ body.light pre {
 
 @media (max-width: 1300px) {
   .toc { display: none; }
+}
+/* ── ABOUT PAGE LAYOUT ───────────────────────────────────────────
+   All about text is one size. On wide screens the page is two columns
+   (text left, photos stacked right, centred against the text) so it fits
+   on a laptop screen without scrolling. Below 900px it is one column. */
+
+#about .home-section p {
+  font-size: 1.12rem;
+  line-height: 1.75;
+}
+
+@media (min-width: 900px) {
+  body:has(#about.active) main {
+    max-width: 1080px;
+    padding-top: clamp(5.25rem, 11vh, 7rem);
+    padding-bottom: 2rem;
+  }
+
+  #about h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  #about .home-section:first-of-type {
+    --photo-w: clamp(180px, 13.5vw, 230px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--photo-w);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 3.5rem;
+    margin-bottom: 0;
+  }
+
+  #about .home-section:first-of-type > p {
+    grid-column: 1;
+    margin-bottom: 1.25rem;
+  }
+
+  #about .home-section:first-of-type > p:last-of-type {
+    margin-bottom: 0;
+  }
+
+  #about .about-divider {
+    display: none;
+  }
+
+  #about .about-photos {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    flex-direction: column;
+    align-self: center;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  #about .about-photos img {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+}
+
+/* about page on phones: tighter spacing, taller photo crops */
+@media (max-width: 640px) {
+  #about .home-section p {
+    font-size: 0.97rem;
+    line-height: 1.7;
+  }
+
+  #about .about-divider {
+    margin: 1.5rem 0;
+  }
+
+  #about .about-photos {
+    margin: 0;
+  }
+
+  #about .about-photos img {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+  #about .about-photos img:nth-child(3) {
+    object-position: 72% 30%;
+  }
 }
